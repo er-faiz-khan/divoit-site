@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor Kiosk – iPad hardware test</title>
+<style>
+  :root { --ink: #14213D; --muted: #4B5563; --blue: #1D4ED8; --line: #DDE2EA; --bg: #EEF1F5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); -webkit-text-size-adjust: 100%; }
+  header { padding: 16px 24px; background: #fff; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { height: 48px; padding: 0 18px; border-radius: 24px; border: 1.5px solid #CBD2DC; background: #fff; font-size: 17px; font-weight: 600; color: var(--ink); }
+  nav button[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { padding: 20px 24px 40px; max-width: 1100px; margin: 0 auto; }
+  section { display: none; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 24px; }
+  section.on { display: block; }
+  h2 { margin: 0 0 6px; font-size: 28px; }
+  .hint { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  video, .preview { width: 480px; max-width: 100%; aspect-ratio: 4 / 3; background: #1F2430; border-radius: 12px; object-fit: cover; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { min-height: 64px; padding: 0 24px; border-radius: 14px; border: none; background: var(--blue); color: #fff; font-size: 20px; font-weight: 600; }
+  .btn.alt { background: #fff; color: var(--ink); border: 1.5px solid #CBD2DC; }
+  .btn:disabled { opacity: .45; }
+  .status { margin-top: 14px; font-size: 19px; font-weight: 600; min-height: 26px; }
+  .ok { color: #15803D; } .bad { color: #B91C1C; } .warn { color: #B45309; }
+  dl { display: grid; grid-template-columns: 170px 1fr; gap: 8px 14px; font-size: 18px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; font-weight: 600; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 300px; flex: 1; }
+  select { height: 56px; font-size: 19px; border-radius: 12px; border: 1.5px solid #CBD2DC; padding: 0 12px; background: #fff; }
+  #badgeCanvas { width: 248px; height: 400px; border: 1px solid #CBD2DC; border-radius: 6px; background: #fff; box-shadow: 0 8px 24px rgba(20,33,61,.12); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .stat { background: #F5F7FA; border-radius: 12px; padding: 14px 18px; min-width: 180px; }
+  .stat b { display: block; font-size: 28px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  #printArea { display: none; }
+  @media print {
+    @page { size: 62mm 100mm; margin: 0; }
+    body { background: #fff; }
+    header, main { display: none !important; }
+    #printArea { display: block; }
+    #printArea img { width: 62mm; height: 100mm; display: block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Visitor Kiosk · iPad hardware test</h1>
+    <p>Divoit week-1 test. Everything stays on this iPad: nothing is uploaded or saved except anonymous test results.</p>
+  </div>
+  <nav aria-label="Test steps">
+    <button data-step="photo" aria-current="true">1 · Photo</button>
+    <button data-step="scan">2 · Scan ID</button>
+    <button data-step="badge">3 · Badge &amp; print</button>
+    <button data-step="log">Results</button>
+  </nav>
+</header>
+
+<main>
+  <section id="photo" class="on" aria-labelledby="h-photo">
+    <h2 id="h-photo">Take the visitor photo</h2>
+    <p class="hint">Uses the front camera, like the kiosk will.</p>
+    <div class="row">
+      <video id="photoVideo" playsinline muted autoplay aria-label="Front camera preview"></video>
+      <canvas id="photoCanvas" class="preview" hidden aria-label="Photo taken"></canvas>
+    </div>
+    <div class="btns">
+      <button class="btn" id="startPhotoCam">Turn on camera</button>
+      <button class="btn" id="takePhoto" disabled>Take photo</button>
+      <button class="btn alt" id="retake" hidden>Retake</button>
+      <button class="btn" id="toScan" hidden>Next: scan ID</button>
+    </div>
+    <div class="status" id="photoStatus" role="status"></div>
+  </section>
+
+  <section id="scan" aria-labelledby="h-scan">
+    <h2 id="h-scan">Scan the back of a driver's license or state ID</h2>
+    <p class="hint">Hold the barcode on the back 15–30 cm from the camera. Each try lasts 15 seconds. Test with several different IDs and in the real lighting if you can.</p>
+    <div class="row">
+      <video id="scanVideo" playsinline muted autoplay aria-label="Camera preview for ID scanning"></video>
+      <div class="card">
+        <dl id="idFields">
+          <dt>Status</dt><dd id="fStatus">Not scanned yet</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="startScan">Start scanning</button>
+      <button class="btn alt" id="switchCam">Use rear camera</button>
+      <button class="btn alt" id="newId">Next ID (reset tries)</button>
+      <label class="btn alt" style="display:flex;align-items:center;cursor:pointer">Read from a photo<input id="uploadBarcode" type="file" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <div class="status" id="scanStatus" role="status"></div>
+  </section>
+
+  <section id="badge" aria-labelledby="h-badge">
+    <h2 id="h-badge">Badge preview and printing</h2>
+    <p class="hint">A 62 × 100 mm visitor pass made from the photo and the scanned ID. Print it to any AirPrint printer to see the layout, or save the image.</p>
+    <div class="row">
+      <canvas id="badgeCanvas" width="732" height="1181" aria-label="Badge preview"></canvas>
+      <div class="card">
+        <label for="reason" style="display:block;font-size:18px;margin-bottom:8px">Reason for visit</label>
+        <select id="reason">
+          <option>Student pickup</option><option>Meeting</option><option>Volunteer</option><option>Delivery or vendor</option><option>Other</option>
+        </select>
+        <div class="btns">
+          <button class="btn" id="printBadge">Print badge</button>
+          <button class="btn alt" id="saveBadge">Save badge image</button>
+        </div>
+        <p class="note">Printing here shows the iPad print dialog. Printing with no tap at all is tested separately with the Brother printer and its Smooth Print app once the printer arrives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" aria-labelledby="h-log">
+    <h2 id="h-log">Scan results</h2>
+    <p class="hint">Target: at least 95% of IDs read within 3 tries. Only anonymous results are kept (no names or numbers).</p>
+    <div class="stats" id="stats"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>ID #</th><th>Try</th><th>Result</th><th>Seconds</th><th>Camera</th><th>State</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    <div class="btns">
+      <button class="btn" id="exportLog">Download results (CSV)</button>
+      <button class="btn alt" id="clearLog">Clear results</button>
+    </div>
+  </section>
+</main>
+
+<div id="printArea"><img id="printImg" alt="Visitor badge"></div>
+
+<script src="./vendor/qrcode.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
