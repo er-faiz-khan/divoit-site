@@ -1,4 +1,4 @@
-// Visitor Kiosk – week-1 iPad hardware test (FR-003, FR-004, FR-017, NFR-008).
+// Visitor Kiosk – week-1 tablet hardware test (Android or iPad) (FR-003, FR-004, FR-017, NFR-008).
 import { BarcodeDetector, setZXingModuleOverrides } from './vendor/barcode-detector-pure.js';
 import { parseAamva, isExpired, ageOn } from './aamva.js';
 import { badgeFields, newBadgeToken, drawBadge } from './badge.js';
@@ -44,7 +44,7 @@ async function startCamera(video, facing) {
     return true;
   } catch (e) {
     const msg = e && e.name === 'NotAllowedError'
-      ? 'Camera blocked. In Safari tap aA in the address bar → Website Settings → Camera → Allow, then reload.'
+      ? 'Camera blocked. Allow the camera for this site, then reload. Android Chrome: tap the icon left of the address → Permissions → Camera → Allow. iPad Safari: tap aA → Website Settings → Camera → Allow.'
       : 'Could not start the camera: ' + (e && e.message ? e.message : e);
     alertStatus(video.id === 'photoVideo' ? 'photoStatus' : 'scanStatus', msg, 'bad');
     return false;
@@ -242,7 +242,7 @@ $('exportLog').addEventListener('click', () => {
   a.click();
 });
 $('clearLog').addEventListener('click', () => {
-  if (confirm('Clear all test results on this iPad?')) {
+  if (confirm('Clear all test results on this tablet?')) {
     try { localStorage.removeItem(LOG_KEY); } catch { /* ignore */ }
     renderLog();
   }
