@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found · Divoit AI</title>
+<meta name="robots" content="noindex">
+<script>
+  // divoit.com/alumniconnect/<school code> -> that school's Alumni Connect page, keeping the #part
+  // (invite, sign-in and passcode-reset links all depend on it).
+  (function () {
+    var m = location.pathname.match(/^\/alumniconnect\/(.*)$/i);
+    if (m) location.replace("https://alumni-connect.er-faiz-khan.workers.dev/" + m[1] + location.search + location.hash);
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main><div class="wrap" style="padding:15vh 0;text-align:center">
+  <h1>Page not found</h1>
+  <p>That page doesn't exist. <a href="/">Go to the Divoit AI home page</a>.</p>
+</div></main>
+</body>
+</html>
