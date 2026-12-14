@@ -11,6 +11,8 @@
   (function () {
     var m = location.pathname.match(/^\/alumniconnect\/(.*)$/i);
     if (m) location.replace("https://alumni-connect.er-faiz-khan.workers.dev/" + m[1] + location.search + location.hash);
+    var r = location.pathname.match(/^\/decisionradar\/(.*)$/i);
+    if (r) location.replace("https://decision-radar.er-faiz-khan.workers.dev/" + r[1] + location.search + location.hash);
   })();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
