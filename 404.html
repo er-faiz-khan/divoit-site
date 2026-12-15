@@ -10,7 +10,7 @@
   // (invite, sign-in and passcode-reset links all depend on it).
   (function () {
     var m = location.pathname.match(/^\/alumniconnect\/(.*)$/i);
-    if (m) location.replace("https://alumni-connect.er-faiz-khan.workers.dev/" + m[1] + location.search + location.hash);
+    if (m) location.replace("https://alumni.divoit.com/" + m[1] + location.search + location.hash);
     var r = location.pathname.match(/^\/decisionradar\/(.*)$/i);
     if (r) location.replace("https://decision-radar.er-faiz-khan.workers.dev/" + r[1] + location.search + location.hash);
     var z = location.pathname.match(/^\/cloze\/(.*)$/i);
