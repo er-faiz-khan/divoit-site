@@ -46,10 +46,10 @@
   <ul>
     <li>We keep what your team enters: account names and emails, floor plans, answers, notes, decisions, final plans and the approvals on them, and a log of who viewed or changed what.</li>
     <li>Only people your admin chooses can open your plan. Divoit doesn't open it unless your admin invites us or the law requires it.</li>
-    <li>If you ask for AI recommendations, your building's layout, weak spots and notes are sent to Anthropic to write them. Floor plan images and your team's account names and emails are not sent.</li>
-    <li>An old safety plan you check is read on your own device and isn't uploaded. If you ask for the optional AI read, its text is sent to Anthropic with emails and phone numbers removed, and we don't keep it.</li>
+    <li>AI help is off until your organization's admin switches it on. Then, for recommendations, the building's layout with neutral labels (such as "Room 3" or "Door 2"), your self-check answers and the weak spots found are sent to Anthropic. Your organization's name, people's names and emails, your notes, the reasons you write and floor plan images are not sent.</li>
+    <li>An old safety plan you check is read on your own device and isn't uploaded. If AI help is on and someone ticks the box to ask for the optional AI read, its text is sent to Anthropic with emails and phone numbers removed, and we don't keep it.</li>
     <li>Invites and approval requests are emailed through Resend. Cloudflare hosts FaithArmor and stores its data.</li>
-    <li>Your admin can download or delete your plans at any time.</li>
+    <li>Your admin can download or delete your plans at any time. A deleted plan is gone from FaithArmor at once and its floor plan files within about an hour. Cloudflare's database backups can hold a copy for up to 30 days, and its system logs (web addresses and errors, not your plan) are kept for 7 days.</li>
   </ul>
     <h2>Service providers</h2>
     <p>We use trusted providers only to run the service: Twilio (text delivery), Stripe (payments), Metricool (scheduling posts you approve), Google (Business Profile and email) and Dropbox (storing the media you send us). They may process your information only to provide their service to us.</p>
