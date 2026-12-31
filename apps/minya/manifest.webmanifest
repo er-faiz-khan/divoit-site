@@ -1,0 +1,24 @@
+{
+  "name": "Minya by Divoit AI",
+  "short_name": "Minya",
+  "description": "Answer your Google reviews. Every reply is written for you and posted only when you say so.",
+  "id": "/apps/minya/",
+  "start_url": "/apps/minya/",
+  "scope": "/apps/minya/",
+  "display": "standalone",
+  "background_color": "#f3f6f5",
+  "theme_color": "#17503f",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

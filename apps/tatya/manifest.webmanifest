@@ -1,0 +1,24 @@
+{
+  "name": "Tatya by Divoit AI",
+  "short_name": "Tatya",
+  "description": "Turn your photos into finished social posts. Nothing goes out until you approve it.",
+  "id": "/apps/tatya/",
+  "start_url": "/apps/tatya/",
+  "scope": "/apps/tatya/",
+  "display": "standalone",
+  "background_color": "#f3f6f5",
+  "theme_color": "#6a2c50",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
