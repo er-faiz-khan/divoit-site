@@ -1,0 +1,5 @@
+apps/tatya/sw.js|update on your posts|Alert says what it is about (Chrome marked the vague one as possible spam)
+apps/minya/sw.js|update on your reviews|Alert says what it is about (Chrome marked the vague one as possible spam)
+apps/core.js|divoit-alerts|The business name in alerts stays on the phone
+apps/tatya/app.js|data-shoot|Take a photo button on Send photos
+apps/tatya/app.js|only gets the ones you take here or pick|The photo privacy note
