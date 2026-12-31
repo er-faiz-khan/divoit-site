@@ -1,0 +1,14 @@
+# More than one chat works on this site. This fails, and GitHub emails the owner, if a change would undo a fix listed in .github/keep-fixes.txt.
+# Changing one of these on purpose? Change its line in keep-fixes.txt in the same commit.
+name: Keep important fixes
+on: { pull_request: , push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          bad=0
+          while IFS='|' read -r file words why; do [ -z "$file" ] && continue; grep -qF -- "$words" "$file" || { echo "::error file=$file::Lost: $why"; bad=1; }; done < .github/keep-fixes.txt
+          exit $bad

@@ -47,12 +47,14 @@
       if (!r.ok) throw Object.assign(new Error(b.error || "Something went wrong. Please try again."), { status: r.status });
       return b;
     }
-    const forget = async () => { S.token = S.home = S.thread = null; S.demo = null; S.tab = cfg.tabs[0].id; S.alerts = false; for (const k of ["token", "home", "alerts"]) await store.del(k); };
+    // The business name for this phone's alerts (sw.js reads it). Gone on sign-out or when alerts are turned off.
+    const alertName = async (name) => { try { const c = await caches.open("divoit-alerts"); name ? await c.put(`/${cfg.id}`, new Response(name)) : await c.delete(`/${cfg.id}`); } catch { /* the alert just leaves the name out */ } };
+    const forget = async () => { alertName(""); S.token = S.home = S.thread = null; S.demo = null; S.tab = cfg.tabs[0].id; S.alerts = false; for (const k of ["token", "home", "alerts"]) await store.del(k); };
     const who = () => (S.token || "").slice(-8); // what's kept on the device belongs to this sign-in only
     let loading = false;
     async function refresh() {
       if (loading || !(S.token || S.demo)) return; loading = true; const t = S.token;
-      try { const x = await api(`/home?app=${cfg.id}`); if (t !== S.token) return; S.home = x; S.offline = false; if (!S.demo) store.set("home", JSON.stringify({ at: Date.now(), who: who(), home: x })); }
+      try { const x = await api(`/home?app=${cfg.id}`); if (t !== S.token) return; S.home = x; S.offline = false; if (S.alerts && !S.demo) alertName(x.business); if (!S.demo) store.set("home", JSON.stringify({ at: Date.now(), who: who(), home: x })); }
       catch (e) { if (e.silent) return; if (e.offline) S.offline = true; else if (!S.home) S.home = { stage: "error", waiting: [], done: [], upcoming: [] }; }
       finally { loading = false; }
       draw();
@@ -112,10 +114,10 @@
       try { if ((await Notification.requestPermission()) !== "granted") { toast("Alerts are off. You can allow them in your browser's settings."); return draw(); }
         const { key } = await api("/push"), reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
         const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) }));
-        await api("/push", { json: { app: cfg.id, endpoint: sub.endpoint } }); S.alerts = true; await store.set("alerts", ONSITE ? who() : "1"); toast("Alerts are on for this device."); } catch (e) { if (!e.silent) toast(e.status ? e.message : "Alerts couldn't be turned on in this browser."); }
+        await api("/push", { json: { app: cfg.id, endpoint: sub.endpoint } }); S.alerts = true; alertName(S.home?.business); await store.set("alerts", ONSITE ? who() : "1"); toast("Alerts are on for this device."); } catch (e) { if (!e.silent) toast(e.status ? e.message : "Alerts couldn't be turned on in this browser."); }
       draw();
     }
-    async function alertsOff() { S.alerts = false; await store.del("alerts"); draw(); try { await api("/push", { json: { app: cfg.id, off: true } }); await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe(); } catch { /* already off */ } }
+    async function alertsOff() { S.alerts = false; alertName(""); await store.del("alerts"); draw(); try { await api("/push", { json: { app: cfg.id, off: true } }); await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe(); } catch { /* already off */ } }
     const alertCard = () => { const st = alertState(); if (S.noAlertCard || !["off", "install"].includes(st) || !S.home || ["error", "none", "signup", "ended"].includes(S.home.stage)) return "";
       return h`<section class="card" aria-label="Alerts"><h2>Know when something is ready</h2><p>${st === "off" ? `${cfg.name} can alert you on this device when something needs your OK.` : `On iPhone, add ${cfg.name} to your Home Screen first: tap Share, then Add to Home Screen. Open it from there to turn on alerts.`}</p><div class="row">${st === "off" ? h`<button class="btn go" data-alerts>Turn on alerts</button>` : ""}<button class="btn alt" data-noalerts>Not now</button></div></section>`; };
 
