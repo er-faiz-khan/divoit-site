@@ -156,3 +156,10 @@ footer.simple{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid v
   .contact{padding:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* the app, drawn small on the product pages */
+.appcard{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:.875rem;line-height:1.45}
+.appcard .when{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.appcard .when span:not(.stars){color:var(--slate)}
+.appcard .replybox{background:var(--mint);border-radius:10px;padding:10px 12px}.appcard .replybox b{display:block;font-size:.8125rem;color:var(--pine-deep)}
+.appcard .tap{background:var(--pine);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.appcard .taps{display:flex;gap:6px}.appcard .taps span{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:.8125rem}
+.toastline{background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px;font-size:.875rem;line-height:1.4}.toastline.warnline{background:var(--honey-tint);color:#6b4e0d}
