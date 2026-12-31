@@ -3,7 +3,7 @@
   "use strict";
   const API = (window.DIVOIT_API || "https://divoit-text-line.er-faiz-khan.workers.dev") + "/api/app", TERMS = "2026-12-31", page = document.querySelector("[data-page]").dataset.page, view = document.getElementById("view");
   const PLANS = { tatya: { name: "Tatya", what: "3 finished posts a week for Instagram, Facebook, Google and TikTok, made from your own photos. Nothing posts without your OK.", cents: 39900 }, minya: { name: "Minya", what: "A reply to every Google review, in your voice. Nothing posts without your OK.", cents: 4999, per: " per location" } };
-  const APP = (id) => `https://divoit-text-line.er-faiz-khan.workers.dev/apps/${id}/`;
+  const APP = (id) => `/apps/${id}/`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const usd = (c) => "$" + (c % 100 ? (c / 100).toFixed(2) : (c / 100).toLocaleString("en-US"));
   const day = (iso) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", month: "long", day: "numeric", year: "numeric" }).format(new Date(iso));
