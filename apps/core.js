@@ -3,7 +3,7 @@
   "use strict";
   // The apps live on divoit.com/apps/ (a copy of these files, made by mobile/copy-to-site.sh) and talk to Divoit's system at its own address.
   const SERVER = "divoit-text-line.er-faiz-khan.workers.dev", ONSITE = /^(www\.)?divoit\.com$/.test(location.hostname);
-  const API = (window.DIVOIT_API || (ONSITE ? `https://${SERVER}/api/app` : "/api/app")).replace(/\/$/, ""), VERSION = "1.0.0", DAY = 864e5;
+  let API = (window.DIVOIT_API || (ONSITE ? `https://${SERVER}/api/app` : "/api/app")).replace(/\/$/, ""), VERSION = "1.0.0", DAY = 864e5;
   const $ = (s, r = document) => r.querySelector(s);
   // h`<b>${text}</b>` escapes every value; raw() marks our own markup.
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -21,7 +21,8 @@
     return { message: { always: "Got it, I'll do that from now on.", no: "OK, I'll keep it case by case.", remember: "Got it, I'll do that from now on.", forget: "OK, that one is removed.", why: "Thanks, that helps with the next one." }[action], home: structuredClone(home) }; };
 
   window.Divoit = (cfg) => {
-    const native = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null, root = $("#app"), K = (k) => (ONSITE && k === "token" ? "divoit_site" : `${cfg.id}_${k}`); // on divoit.com one sign-in covers both apps and the account page
+    if (cfg.own) API = API.replace(/\/app$/, `/${cfg.id}`); // a product with its own server part and its own sign-in
+    const native = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null, root = $("#app"), K = (k) => (ONSITE && k === "token" && !cfg.own ? "divoit_site" : `${cfg.id}_${k}`); // on divoit.com one sign-in covers both apps and the account page
     // The old address: end the session and its alerts there, then on to divoit.com.
     if (location.hostname === SERVER) { (async () => {
       try { const t = localStorage.getItem(K("token")), stop = (p) => Promise.race([p, new Promise((x) => setTimeout(x, 2500))]);

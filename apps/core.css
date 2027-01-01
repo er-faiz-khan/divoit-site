@@ -3,9 +3,10 @@
 @font-face{font-family:Pop;src:url(fonts/bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--bg:#f3f6f5;--card:#fff;--ink:#0e1a16;--soft:#4e5d58;--line:#dde5e2;--star:#a87400;--hold:#a03b24;--hold-bg:#fbeae5;--check:#7a5600;--check-bg:#fbf3dc;--on:#fff;--r:18px;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
 [data-app=minya]{--brand:#17503f;--tint:#e6f1ec;--brand-ink:#17503f}
+[data-app=chico]{--brand:#1f4b99;--tint:#e7eefb;--brand-ink:#1f4b99}
 [data-app=tatya]{--brand:#6a2c50;--tint:#f6e9f0;--brand-ink:#6a2c50}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1412;--card:#17211e;--ink:#eef4f1;--soft:#a5b5af;--line:#2a3733;--star:#e3b955;--hold:#ff9f86;--hold-bg:#3a1d16;--check:#ecc96f;--check-bg:#33290f}
-[data-app=minya]{--brand:#23765d;--tint:#1a2f28;--brand-ink:#86cdb3}[data-app=tatya]{--brand:#96447a;--tint:#321f2b;--brand-ink:#eaa6cb}}
+[data-app=minya]{--brand:#23765d;--tint:#1a2f28;--brand-ink:#86cdb3}[data-app=chico]{--brand:#3c69bd;--tint:#1a2540;--brand-ink:#a9c4f5}[data-app=tatya]{--brand:#96447a;--tint:#321f2b;--brand-ink:#eaa6cb}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
@@ -66,3 +67,4 @@ dialog form{padding:20px 20px calc(20px + var(--safe-area-inset-bottom,env(safe-
 .swatches{display:flex;gap:8px}.swatches i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:44px}.switch b{display:block}.switch input{appearance:none;flex:none;width:56px;height:32px;border-radius:16px;background:var(--soft);position:relative;margin:0;cursor:pointer;transition:background .15s}.switch input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}.switch input:checked{background:var(--brand)}.switch input:checked::after{transform:translateX(24px)}
 dialog .tray:empty{display:none}
+[data-app=chico] .field.wrong input,[data-app=chico] .field.wrong textarea{outline:3px solid var(--brand-ink);outline-offset:1px}
