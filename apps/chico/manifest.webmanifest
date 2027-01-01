@@ -1,0 +1,24 @@
+{
+  "name": "Chico Marketing by Divoit AI",
+  "short_name": "Chico",
+  "description": "Flyers and social posts for schools. Nothing goes out until you approve it.",
+  "id": "/apps/chico/",
+  "start_url": "/apps/chico/",
+  "scope": "/apps/chico/",
+  "display": "standalone",
+  "background_color": "#f3f6f5",
+  "theme_color": "#1f4b99",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
