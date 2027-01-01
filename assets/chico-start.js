@@ -12,7 +12,7 @@
   async function go(fn) { if (busy) return; busy = true; view.querySelectorAll("button").forEach((b) => (b.disabled = true)); note = ""; let stay = false; try { stay = (await fn()) === "leaving"; } catch (e) { note = e.message; } busy = false; if (!stay) { draw(); if (note) $(".msg.err")?.scrollIntoView({ block: "center" }); } }
   const msg = () => (note ? `<p class="msg err" role="alert">${esc(note)}</p>` : ""), F = (k, label, x = "", more = "") => `<div class="field"><label for="${k}">${label}</label><input id="${k}" name="${k}" value="${esc(draft[k])}" maxlength="200" ${x}>${more}</div>`;
   function draw() {
-    if (home && !["none", "start", "pay", "ended"].includes(home.stage)) { view.innerHTML = `<div class="panel"><h2>Your school is signed up</h2><p>Everything else is in the Chico app.</p><a class="btn" style="align-self:flex-start" href="/apps/chico/">Open Chico</a></div>`; return; }
+    if (home && !["none", "start", "pay", "ended", "trial"].includes(home.stage)) { view.innerHTML = `<div class="panel"><h2>Your school is signed up</h2><p>Everything else is in the Chico app.</p><a class="btn" style="align-self:flex-start" href="/apps/chico/">Open Chico</a></div>`; return; }
     if (!plan.open) { view.innerHTML = `<div class="stack"><p class="msg hold">Online sign-ups for Chico open soon. Want to be first? <a href="mailto:support@divoit.com">Email support@divoit.com</a>.</p></div>`; return; }
     const sum = `<aside class="panel sum" aria-label="Your plan"><h2>Your plan</h2><div class="row"><span>Chico Marketing</span><span class="num">${usd(plan.cents)}</span></div><div class="row total"><span>Each month</span><b>${usd(plan.cents)}</b></div><p class="fine">You pay today, then every month on the same date until you cancel. No setup fee and no contract.</p>${plan.codes ? '<p class="fine"><b>Have a discount code?</b> Enter it on the payment page. You\'ll see the new price before you pay.</p>' : ""}</aside>`;
     const main = token && home ? `<form class="panel" data-do="pay" novalidate><h2>About your school</h2>${msg()}
@@ -26,7 +26,7 @@
       : `<form class="panel" data-do="phone"><h2>What's your mobile number?</h2><p class="muted">We'll text you a code. You'll use this number to sign in to the app, too.</p>${msg()}<div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(612) 555-0123" value="${esc(phone)}" required></div><button class="btn" type="submit">Text me a code</button><p class="fine">By continuing you agree to get sign-in codes by text from Divoit. Everything else is in the app. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p></form>`;
     view.innerHTML = `<div class="cols"><div>${main}</div>${sum}</div>`;
   }
-  const load = async () => { home = await api("/home?app=chico"); };
+  const load = async () => { home = await api("/home?app=chico"); if (home.form) draft = { ...home.form, ...draft }; }; // a school that tried it first: what we know is filled in
   const DO = {
     phone: (f) => go(async () => { phone = f.get("phone").trim(); await api("/login/code", { phone, web: true }); step = "code"; }),
     verify: (f) => go(async () => { const r = await api("/login/verify", { phone, code: f.get("code") }); token = r.token; store.set(token); await load(); }),
