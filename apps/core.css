@@ -69,3 +69,4 @@ dialog form{padding:20px 20px calc(20px + var(--safe-area-inset-bottom,env(safe-
 dialog .tray:empty{display:none}
 [data-app=chico] .field.wrong input,[data-app=chico] .field.wrong textarea{outline:3px solid var(--brand-ink);outline-offset:1px}
 [data-app=chico] .clear{display:flex;align-items:flex-end;gap:10px}[data-app=chico] .clear .field{flex:1;min-width:0}[data-app=chico] .clear .btn{flex:none;width:auto}[data-app=chico] .clear .btn[hidden]{display:none}
+[data-app=chico] .tray .film{grid-column:1/-1;width:100%;height:auto;aspect-ratio:auto}[data-app=chico] .tray .film video{width:100%;height:auto;max-height:420px;border-radius:14px;background:#000;object-fit:contain}
